@@ -11,7 +11,7 @@ export default function HomePage() {
     <main className="min-h-screen" style={{ backgroundColor: 'var(--background)' }}>
       <Header />
       <HeroSection />
-      <AboutSection />
+      <AboutSection /> 
       <ProjectsSection />
       <CertificatesSection />
       <FooterContact />
