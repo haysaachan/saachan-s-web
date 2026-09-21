@@ -99,7 +99,7 @@ export default function FooterContact() {
 
               {/* LinkedIn */}
               <a
-                href="https://www.linkedin.com/in/ketut-sania-473903326/"
+                href="www.linkedin.com/in/ketut-sania"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 text-sm transition-all duration-200 hover:gap-4 group"
