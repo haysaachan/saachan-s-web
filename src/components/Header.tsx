@@ -39,9 +39,9 @@ export default function Header() {
       }}
     >
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-4 flex items-center justify-between">
-        {/* Logo */}
+        {/* Brand */}
         <div className="flex items-center gap-2">
-          <AppLogo size={32} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
+          <AppLogo onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
           <span className="font-display text-lg font-900 tracking-tight text-foreground">
             Ketut Sania<span style={{ color: 'var(--primary)' }}>.</span>
           </span>
