@@ -3,16 +3,19 @@ import React from 'react';
 const projects = [
   {
     number: '01',
+    url: 'https://web-security-header-cookie-checker-delta.vercel.app/',
     icon: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <rect x="4" y="4" width="24" height="18" rx="2" stroke="currentColor" strokeWidth="1.5" fill="none"/>
-        <path d="M10 22v4M22 22v4M8 26h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-        <path d="M10 10l4 4-4 4M16 18h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+        <rect x="4" y="4" width="24" height="18" rx="2" stroke="currentColor" strokeWidth="1.5" fill="none" />
+        <path d="M10 22v4M22 22v4M8 26h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M10 10l4 4-4 4M16 18h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
-    title: 'WEB APPLICATION PENTEST LAB',
-    description: 'Vulnerable web application for penetration testing practice.',
-    tags: ['WEB', 'OWASP', 'DVWA'],
+    title: 'WEB SECURITY HEADER AND COOKIE CHECKER',
+    description: 'Simple web tool to inspect HTTP security headers (CSP, X-Frame-Options, HSTS) and cookie attributes (HttpOnly, Secure, SameSite).',
+    tags: ['NODE.JS', 'EXPRESS', 'HTTP HEADERS'],
+    demoUrl: 'https://web-security-header-cookie-checker-delta.vercel.app/',
+    githubUrl: 'https://github.com/haysaachan/web-security-header-cookie-checker',
   },
   {
     number: '02',
@@ -123,45 +126,66 @@ export default function ProjectsSection() {
               Row 2: [col-1: PasswordAnalyzer cs-1] [col-2: SecureLogin cs-1] [col-3: KaliLinux cs-1]
               Placed 6/6 ✓ */}
           <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {projects?.map((project) => (
-              /* Card: project.title */
-              (<div key={project?.number} className="project-card">
-                {/* Number + Icon */}
-                <div className="flex items-start justify-between">
-                  <div style={{ color: 'var(--primary)' }}>
-                    {project?.icon}
-                  </div>
-                  <span
-                    className="text-xs font-700"
-                    style={{ color: 'var(--muted-foreground)', fontWeight: 700, fontSize: '0.65rem', letterSpacing: '0.1em' }}
-                  >
-                    {project?.number}
-                  </span>
-                </div>
-                {/* Title */}
-                <h3
-                  className="text-sm font-800 leading-tight"
-                  style={{ fontWeight: 800, color: 'var(--foreground)', letterSpacing: '-0.01em' }}
-                >
-                  {project?.title}
-                </h3>
-                {/* Description */}
-                <p
-                  className="text-xs leading-relaxed flex-1"
-                  style={{ color: 'var(--muted-foreground)', fontSize: '0.72rem' }}
-                >
-                  {project?.description}
-                </p>
-                {/* Tags */}
-                <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
-                  {project?.tags?.map((tag) => (
-                    <span key={tag} className="tag-badge">
-                      {tag}
+            {projects?.map((project) => {
+              const cardContent = (
+                <>
+                  {/* Number + Icon */}
+                  <div className="flex items-start justify-between">
+                    <div style={{ color: 'var(--primary)' }}>
+                      {project?.icon}
+                    </div>
+                    <span
+                      className="text-xs font-700"
+                      style={{ color: 'var(--muted-foreground)', fontWeight: 700, fontSize: '0.65rem', letterSpacing: '0.1em' }}
+                    >
+                      {project?.number}
                     </span>
-                  ))}
+                  </div>
+                  {/* Title */}
+                  <h3
+                    className="text-sm font-800 leading-tight"
+                    style={{ fontWeight: 800, color: 'var(--foreground)', letterSpacing: '-0.01em' }}
+                  >
+                    {project?.title}
+                  </h3>
+                  {/* Description */}
+                  <p
+                    className="text-xs leading-relaxed flex-1"
+                    style={{ color: 'var(--muted-foreground)', fontSize: '0.72rem' }}
+                  >
+                    {project?.description}
+                  </p>
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
+                    {project?.tags?.map((tag) => (
+                      <span key={tag} className="tag-badge">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              );
+
+              if (project?.url) {
+                return (
+                  <a
+                    key={project?.number}
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-card block"
+                  >
+                    {cardContent}
+                  </a>
+                );
+              }
+
+              return (
+                <div key={project?.number} className="project-card">
+                  {cardContent}
                 </div>
-              </div>)
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
